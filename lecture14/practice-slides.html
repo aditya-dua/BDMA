@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecture 14 Practice Slides — Uber Aggregation Pipelines | BDMA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/slides.css" />
+  <script src="../assets/js/theme.js"></script>
+</head>
+<body>
+<div class="deck-bar">
+  <div class="deck-bar-left">
+    <a href="index.html" class="deck-home">← Lecture 14</a>
+    <span class="deck-title">Lecture 14 · Uber Aggregation Practice</span>
+  </div>
+  <div class="deck-bar-right">
+    <span class="deck-counter" id="slideCounter">1 / 17</span>
+    <a href="practice.html" class="deck-btn">📄 Practice Notes</a>
+    <button class="deck-btn" onclick="toggleFullscreen()">⛶ Full</button>
+    <button class="deck-btn" onclick="toggleTheme()"><span id="themeIcon">☀️</span><span id="themeLabel">Light</span></button>
+  </div>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="deck">
+  <button class="nav-zone prev" aria-label="Previous slide"></button>
+  <button class="nav-zone next" aria-label="Next slide"></button>
+
+  <section class="slide title-slide active">
+    <div class="title-pill">Lecture 14 · Practice Companion</div>
+    <h1>Uber Data: <span>Practise the Pipeline</span></h1>
+    <p class="lead">Count → group → combine stages → build reporting patterns. Worked examples followed by five questions per topic.</p>
+    <div class="title-meta">
+      <span>📦 <strong>Existing bdma.rides · 15,000 bookings</strong></span>
+      <span>🎯 <strong>20 practice questions · CLO3</strong></span>
+    </div>
+    <div class="note-strip">No data rebuild or import. Separate practice material; the original lecture remains unchanged.</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-kicker">Before You Start</div>
+    <h2>Name the population. Name the unit.</h2>
+    <ul>
+      <li>Use <code>use bdma</code> and the existing <code>rides</code> collection.</li>
+      <li>Fields: <code>status</code>, <code>vehicle_type</code>, <code>customer_id</code>, <code>route.pickup</code>, <code>route.drop</code>, <code>cancellation.reason</code>.</li>
+      <li><code>date</code> and <code>booked_at</code> are ISO strings. Fare is in rupees; distance is in kilometres.</li>
+      <li><code>booking_value</code> exists on completed <em>and incomplete</em> rides. Filter when you mean completed-only revenue.</li>
+      <li>After every stage, ask: does one row represent a booking, a customer, a group or a summary?</li>
+    </ul>
+    <div class="note-strip"><strong>Practice:</strong> attempt one question per set in class, then finish the rest. Record pipeline + result + what a row means. This is synthetic course data, not evidence about Uber's actual operations.</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-kicker">A · Count Worked Examples</div>
+    <h2>Count the stream that reaches you</h2>
+<pre data-example="count-completed"><code>db.rides.aggregate([
+  { $match: { status: "Completed" } },
+  { $count: "completed_bookings" }
+])</code></pre>
+    <p>Result: <code>[{ completed_bookings: 9343 }]</code>. 15,000 bookings → 9,343 completed → one document.</p>
+<pre data-example="count-supply"><code>db.rides.aggregate([
+  { $match: {
+      status: { $in: ["Cancelled by Driver", "No Driver Found"] }
+  }},
+  { $count: "supply_problem_bookings" }
+])</code></pre>
+    <p>Result: <code>[{ supply_problem_bookings: 3734 }]</code> — 2,698 + 1,036. A reporting definition, not a causal claim.</p>
+<pre data-example="count-empty"><code>db.rides.aggregate([
+  { $match: { status: "Completed", date: { $gte: "2025-01-01" } } },
+  { $count: "completed_bookings" }
+])</code></pre>
+    <div class="note-strip"><strong>No matches → <code>[]</code></strong>, not a zero-valued document. <code>countDocuments()</code> instead returns a number: 9,343 for Completed, 0 for the empty filter.</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-kicker">A · Distinct Count</div>
+    <h2>15,000 bookings are not 15,000 customers</h2>
+<pre data-example="count-customers"><code>db.rides.aggregate([
+  { $group: { _id: "$customer_id" } },
+  { $count: "unique_customers" }
+])</code></pre>
+    <p>Result: <code>[{ unique_customers: 3655 }]</code>.</p>
+    <table>
+      <thead><tr><th>Stage</th><th>Rows</th><th>Unit</th></tr></thead>
+      <tbody>
+        <tr><td>Input</td><td>15,000</td><td>Bookings</td></tr>
+        <tr><td><code>$group</code></td><td>3,655</td><td>Distinct customers</td></tr>
+        <tr><td><code>$count</code></td><td>1</td><td>A customer-count document</td></tr>
+      </tbody>
+    </table>
+    <div class="note-strip"><strong>Only customers who completed?</strong> Add a Completed filter before grouping. A count directly after that filter would count rides, not people.</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-kicker">Practice A · Questions 1–5</div>
+    <h2>Your turn: count use cases</h2>
+    <ol data-practice="counts" start="1">
+      <li>Count all bookings with <code>$count</code>; name the output <code>total_bookings</code>. How does its shape differ from <code>countDocuments()</code>?</li>
+      <li>Count completed Go Sedan bookings worth at least ₹500. Return <code>qualifying_bookings</code>.</li>
+      <li>Count explicit cancellations: driver or customer only. Exclude No Driver Found and Incomplete; state the difference from A2.</li>
+      <li>Count March 2024 bookings, then March completed bookings. Use <code>date &gt;= "2024-03-01"</code> and <code>date &lt; "2024-04-01"</code>.</li>
+      <li>Count distinct customers with at least one completed ride. Explain why <code>$count</code> immediately after a completed-only <code>$match</code> answers a different question.</li>
+    </ol>
+    <div class="note-strip"><strong>For each:</strong> specify whether the count measures bookings or customers, and whether the result is a scalar or a document.</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-kicker">B · Group and Count</div>
+    <h2>One row per status</h2>
+<pre data-example="group-status"><code>db.rides.aggregate([
+  { $group: { _id: "$status", bookings: { $sum: 1 } } },
+  { $sort: { bookings: -1, _id: 1 } }
+])</code></pre>
+    <table>
+      <thead><tr><th>Status</th><th>Bookings</th></tr></thead>
+      <tbody>
+        <tr><td>Completed</td><td>9,343</td></tr>
+        <tr><td>Cancelled by Driver</td><td>2,698</td></tr>
+        <tr><td>No Driver Found</td><td>1,036</td></tr>
+        <tr><td>Cancelled by Customer</td><td>1,022</td></tr>
+        <tr><td>Incomplete</td><td>901</td></tr>
+      </tbody>
+    </table>
+    <div class="note-strip"><strong>Five groups; 15,000 bookings.</strong> A following <code>$count</code> returns 5. To total bookings, use <code>$sum: "$bookings"</code> in a second group. <code>"$status"</code> is a field; <code>"status"</code> is a constant.</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-kicker">B · Several Accumulators</div>
+    <h2>Count rides, add fares, measure the spread</h2>
+<pre data-example="group-vehicle"><code>db.rides.aggregate([
+  { $match: { status: "Completed" } },
+  { $group: {
+      _id: "$vehicle_type",
+      rides: { $sum: 1 },
+      revenue: { $sum: "$booking_value" },
+      avg_fare: { $avg: "$booking_value" },
+      shortest_km: { $min: "$ride_distance" },
+      longest_km: { $max: "$ride_distance" }
+  }},
+  { $sort: { revenue: -1, _id: 1 } }
+])</code></pre>
+    <p>First: Premier Sedan — <strong>1,214 completed rides</strong>, ₹5,36,854.52 revenue, ₹442.22 average fare when displayed to two decimals.</p>
+    <div class="note-strip"><strong>Reconcile:</strong> seven groups, 9,343 rides, ₹22,02,449.43 total. <code>$avg</code> skips missing and non-numeric values; the filter makes the intended population explicit.</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-kicker">B · Compound Grouping Key</div>
+    <h2>Pickup × status, not pickup or status</h2>
+<pre data-example="group-pickup-status"><code>db.rides.aggregate([
+  { $group: {
+      _id: { pickup: "$route.pickup", status: "$status" },
+      bookings: { $sum: 1 }
+  }},
+  { $sort: { "_id.pickup": 1, bookings: -1, "_id.status": 1 } }
+])</code></pre>
+    <p>One row per pickup/status pair. Here: <strong>28 pickups × five observed statuses = 140 rows</strong>, with booking counts summing to 15,000.</p>
+    <div class="box accent">
+      <h3>After grouping, names change</h3>
+      <p>Pickup is now <code>_id.pickup</code>, not <code>route.pickup</code>. Status is <code>_id.status</code>, not <code>status</code>.</p>
+    </div>
+    <div class="note-strip"><strong>Same pattern:</strong> month × vehicle, pickup × drop, cancellation side × reason. Each distinct combination forms a group.</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-kicker">Practice B · Questions 6–10</div>
+    <h2>Your turn: group use cases</h2>
+    <ol data-practice="groups" start="6">
+      <li>Count bookings per vehicle type across all statuses. Sort by count descending; verify that the group counts sum to 15,000.</li>
+      <li>For completed rides, group by month and return ride count, total revenue and average fare. Sort months chronologically.</li>
+      <li>For driver cancellations only, group by <code>cancellation.reason</code> and count bookings. Which reason leads, and do the counts sum to 2,698?</li>
+      <li>For completed rides, group by the compound key <code>{ pickup, drop }</code>. Return ride count and revenue for each route.</li>
+      <li>For each pickup, build the distinct set of vehicle types with <code>$addToSet</code>, then use <code>$size</code> to return <code>vehicle_type_count</code>.</li>
+    </ol>
+    <div class="note-strip"><strong>Write the grouping key first.</strong> Then choose accumulators based on the business measure, not just the fields available.</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-kicker">C · Six-Stage Use Case</div>
+    <h2>Rank high-value months, not high-value bookings</h2>
+<pre data-example="multiple-months"><code>db.rides.aggregate([
+  { $match: { status: "Completed", booking_value: { $gte: 500 } } },
+  { $group: {
+      _id: { $substr: ["$date", 0, 7] },
+      rides: { $sum: 1 },
+      revenue: { $sum: "$booking_value" }
+  }},
+  { $match: { rides: { $gte: 90 } } },
+  { $sort: { revenue: -1, _id: 1 } },
+  { $limit: 3 },
+  { $project: { _id: 0, month: "$_id", rides: 1, revenue: 1 } }
+])</code></pre>
+    <p><strong>Rows:</strong> 15,000 → 966 → 12 → 2 → 2 → 2 → 2. Result: August, 94 rides / ₹63,646.03; March, 91 / ₹58,481.75.</p>
+    <div class="note-strip"><strong>Why just two?</strong> Limit is a ceiling. January's 88 rides miss the practice threshold. An early <code>rides</code> filter tests a missing field; an early limit summarises three bookings instead.</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-kicker">C · Group, Filter, Group Again</div>
+    <h2>How large is the repeat-customer cohort?</h2>
+<pre data-example="multiple-repeat"><code>db.rides.aggregate([
+  { $match: { status: "Completed" } },
+  { $group: { _id: "$customer_id", rides: { $sum: 1 } } },
+  { $match: { rides: { $gte: 3 } } },
+  { $group: {
+      _id: null,
+      repeat_customers: { $sum: 1 },
+      their_completed_rides: { $sum: "$rides" },
+      avg_rides_per_repeat_customer: { $avg: "$rides" }
+  }},
+  { $project: { _id: 0, repeat_customers: 1,
+      their_completed_rides: 1, avg_rides_per_repeat_customer: 1 } }
+])</code></pre>
+    <p><strong>1,742 customers → 6,716 completed rides → about 3.86 each.</strong> Repeat means at least three completed rides in this dataset.</p>
+    <div class="note-strip"><strong>Second group:</strong> <code>$sum: 1</code> counts customers; <code>$sum: "$rides"</code> counts rides. <code>_id: null</code> makes one cohort summary.</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-kicker">Practice C · Questions 11–15</div>
+    <h2>Your turn: multi-stage use cases</h2>
+    <ol data-practice="multiple" start="11">
+      <li>Return the five highest-value completed rides worth at least ₹1,000. Sort by value descending, break ties with <code>booking_id</code>, and project only booking ID, customer ID and value.</li>
+      <li>Count all bookings per pickup, keep pickups with at least 1,000 bookings, then return the five busiest. Rename <code>_id</code> to <code>pickup</code>.</li>
+      <li>Modify C1 to keep months with at least 80 high-value completed rides. Return the top three by revenue and include average fare.</li>
+      <li>Count customers with at least four completed rides. Use <code>$match → $group → $match → $count</code>; state what each stage counts or filters.</li>
+      <li>Debug <code>[{ $group: { _id: "$vehicle_type", rides: { $sum: 1 } } }, { $match: { vehicle_type: "Go Sedan" } }]</code>. Fix the post-group field path, then rewrite with an early filter. Why would an early <code>$limit</code> change the answer?</li>
+    </ol>
+    <div class="note-strip"><strong>Trace:</strong> write the unit and available field names after each stage before you run the query.</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-kicker">D · Conditional Counts</div>
+    <h2>Keep the denominator. Count failures inside the group.</h2>
+<pre data-example="conditional-hours"><code>db.rides.aggregate([
+  { $group: {
+      _id: { $toInt: { $substr: ["$booked_at", 11, 2] } },
+      bookings: { $sum: 1 },
+      failed: { $sum: { $cond: [
+        { $ne: ["$status", "Completed"] }, 1, 0
+      ] } }
+  }},
+  { $match: { bookings: { $gte: 1000 } } },
+  { $project: {
+      _id: 0, hour: "$_id", bookings: 1, failed: 1,
+      failure_rate_pct: {
+        $multiply: [{ $divide: ["$failed", "$bookings"] }, 100]
+      }
+  }},
+  { $sort: { failure_rate_pct: -1, hour: 1 } }
+])</code></pre>
+    <p>Five qualifying hours; 17:00 leads: <strong>424 / 1,062 = 39.92%</strong>. Failed includes Incomplete. Hour uses the stored timestamp as-is.</p>
+    <div class="note-strip"><strong>Do not prefilter to failures:</strong> every rate would become 100%. No pipeline rounding; format in the chart. Without the volume guard, 03:00 leads on just 46 bookings.</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-kicker">D · Distinct Sets</div>
+    <h2>Vehicle choice is not booking count</h2>
+<pre data-example="group-distinct"><code>db.rides.aggregate([
+  { $group: {
+      _id: "$route.pickup",
+      bookings: { $sum: 1 },
+      vehicle_types: { $addToSet: "$vehicle_type" }
+  }},
+  { $project: {
+      _id: 0, pickup: "$_id", bookings: 1,
+      vehicle_type_count: { $size: "$vehicle_types" }
+  }},
+  { $sort: { vehicle_type_count: -1, bookings: -1, pickup: 1 } }
+])</code></pre>
+    <p>Leading row: <strong>Noida Sector 62 — 1,209 bookings, seven types</strong>. All 28 pickups have seven observed types here.</p>
+    <div class="note-strip"><strong><code>$push</code> keeps duplicates; <code>$addToSet</code> removes them.</strong> Observed booking mix is not a measure of currently available vehicles.</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-kicker">D · Count and Group in Parallel</div>
+    <h2>One input, four facet branches</h2>
+<pre data-example="facet-counts"><code>db.rides.aggregate([
+  { $facet: {
+      total: [{ $count: "bookings" }],
+      completed: [
+        { $match: { status: "Completed" } },
+        { $count: "bookings" }
+      ],
+      failed: [
+        { $match: { status: { $ne: "Completed" } } },
+        { $count: "bookings" }
+      ],
+      by_status: [
+        { $group: { _id: "$status", bookings: { $sum: 1 } } },
+        { $sort: { bookings: -1, _id: 1 } }
+      ]
+  }}
+])</code></pre>
+    <p>One document: arrays for total <strong>15,000</strong>, completed <strong>9,343</strong>, failed <strong>5,657</strong>, plus five status rows.</p>
+    <div class="note-strip"><strong>Shared input:</strong> a Completed filter before the facet changes every branch. Branch counts are arrays of documents, not scalars; no matches gives an empty branch array.</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-kicker">Practice D · Questions 16–20</div>
+    <h2>Your turn: reporting patterns</h2>
+    <ol data-practice="patterns" start="16">
+      <li>For each pickup, conditionally count completed and failed bookings, calculate failure percentage, and rank only pickups with at least 500 total bookings.</li>
+      <li>For each vehicle type, return total bookings, completed bookings and explicit cancellations (driver or customer only). Calculate both rates using total bookings as the denominator.</li>
+      <li>Group explicit cancellations by <code>{ by: "$cancellation.by", reason: "$cancellation.reason" }</code>, then regroup by <code>by</code> to return total cancellations and distinct reason count per side.</li>
+      <li>Build a <code>$facet</code> for March 2024 with total bookings, completed-only revenue and the three busiest pickups. Decide which filter belongs before the facet and which belongs inside one branch.</li>
+      <li>For completed rides, group by customer to count rides, then group those rows by ride count to return <code>{ rides_per_customer, customers }</code>. Explain why summing <code>customers</code> counts people but summing <code>rides_per_customer × customers</code> counts rides.</li>
+    </ol>
+    <div class="note-strip"><strong>Reconcile the answer:</strong> totals, denominators and group counts should agree with the population you chose.</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-kicker">Practice Wrap-Up</div>
+    <h2>Five checks before calling it an answer</h2>
+    <ol>
+      <li><strong>Population:</strong> all bookings, completed rides or explicit cancellations?</li>
+      <li><strong>Unit:</strong> bookings, customers, groups or money?</li>
+      <li><strong>Stage order:</strong> does the field exist when you filter or sort it?</li>
+      <li><strong>Shape:</strong> scalar, document, rows or facet arrays?</li>
+      <li><strong>Reconciliation:</strong> do counts add up and rates keep the right denominator?</li>
+    </ol>
+    <p><a href="practice.html">Practice notes</a> · <a href="notes.html">Original Lecture 14 notes</a> · <a href="../atlas-charts.html">Atlas Charts build guide</a></p>
+    <div class="note-strip"><strong>Next:</strong> take a working pipeline into Atlas Charts. The chart encodes the fields your final stage returns.</div>
+  </section>
+</div>
+
+<div class="deck-hint">← → or Space to navigate · F for fullscreen</div>
+<script src="../assets/js/slides.js"></script>
+</body>
+</html>
