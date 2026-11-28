@@ -194,7 +194,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 5rem; }
 }
 .card-duration { font-size: .72rem; color: var(--text2); }
 .card-arrow { font-size: .78rem; color: var(--accent-hl); font-weight: 600; }
-.card-links { display: flex; gap: .5rem; }
+.card-links { display: flex; flex-wrap: wrap; gap: .5rem; }
 .card-links a {
   font-size: .72rem; font-weight: 600; text-decoration: none;
   color: var(--accent-hl); border: 1px solid var(--border);
