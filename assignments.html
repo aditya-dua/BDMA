@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Assignments &amp; Assessment | BDMA</title>
-  <meta name="description" content="Grading breakdown, three assignments, the team project brief and rubric for BDMA Lectures 11–20." />
+  <meta name="description" content="Two individual BDMA assignments on MongoDB and business analysis, plus a team dashboard project with dataset checks, problem ownership and a 100-mark rubric." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/base.css" />
@@ -29,20 +29,22 @@
 <div class="wrap">
   <div class="lec-label">Assessment</div>
   <h1>Assignments &amp; Project</h1>
-  <p class="subtitle">Three individual assignments, one team project, and the participation that holds the lab sessions together. Everything is marked on the decision you reach, not the technology you used to reach it.</p>
+  <p class="subtitle">Create and clean a dataset, answer business questions with MongoDB, then build a team dashboard that supports a decision.</p>
   <div class="meta-row">
-    <span>📊 <strong>Weight:</strong> 100% of Part 2</span>
-    <span>📝 <strong>Assignments:</strong> 3 individual</span>
+    <span>📊 <strong>Marks:</strong> 15 + 15 + 20 = 50</span>
+    <span>📝 <strong>Assignments:</strong> 2 individual</span>
     <span>👥 <strong>Project:</strong> teams of 3–4</span>
-    <span>📦 <strong>Dataset:</strong> <code>bdma.rides</code></span>
+    <span>📦 <strong>Data:</strong> create, validate, analyse</span>
   </div>
 
   <div class="toc">
     <h4>Contents</h4>
     <ol>
       <li><a href="#breakdown">Grading Breakdown</a></li>
-      <li><a href="#assignments">The Three Assignments</a></li>
+      <li><a href="#assignments">The Two Individual Assignments</a></li>
+      <li><a href="#data-quality">Dataset Quality Checklist</a></li>
       <li><a href="#project">The Team Project</a></li>
+      <li><a href="#problem-statements">Problem Statements &amp; Ownership</a></li>
       <li><a href="#rubric">Project Rubric</a></li>
       <li><a href="#submission">How to Submit</a></li>
       <li><a href="#policies">Late Work, Collaboration &amp; AI Use</a></li>
@@ -51,123 +53,109 @@
   </div>
 
   <h2 id="breakdown">Grading Breakdown</h2>
-  <p>Part 2 of the course (Lectures 11–20) is assessed out of 100. The weighting deliberately favours the project, because the project is the only component where you choose the problem.</p>
+  <p>The two assignments and the project below contribute <strong>50 marks in total</strong>. Each assignment is individual and worth 15 marks. The team project is worth 20 marks; its detailed rubric is marked out of 100 and scaled to 20.</p>
 
-  <div class="grade-list">
-    <div class="grade-row">
-      <div class="grade-top"><span class="grade-name">Team Project &amp; Presentation</span><span class="grade-pct">40%</span></div>
-      <div class="grade-track"><div class="grade-fill" style="width:40%"></div></div>
-      <div class="grade-note">A dataset, a data model, a dashboard and a recommendation. Presented in Lecture 19 or 20.</div>
-    </div>
-    <div class="grade-row">
-      <div class="grade-top"><span class="grade-name">Individual Assignments (3)</span><span class="grade-pct">35%</span></div>
-      <div class="grade-track"><div class="grade-fill blue" style="width:35%"></div></div>
-      <div class="grade-note">10% + 12% + 13%, rising in weight as the work gets harder.</div>
-    </div>
-    <div class="grade-row">
-      <div class="grade-top"><span class="grade-name">In-Class Quizzes</span><span class="grade-pct">15%</span></div>
-      <div class="grade-track"><div class="grade-fill amber" style="width:15%"></div></div>
-      <div class="grade-note">Short, unannounced, at the start of a session. Best 4 of 5 count.</div>
-    </div>
-    <div class="grade-row">
-      <div class="grade-top"><span class="grade-name">Lab Participation</span><span class="grade-pct">10%</span></div>
-      <div class="grade-track"><div class="grade-fill green" style="width:10%"></div></div>
-      <div class="grade-note">Arriving with a working environment and completing the hands-on section of each session.</div>
-    </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Component</th><th>Format</th><th>Marks</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#assignment1">Assignment 1 — MongoDB Basics &amp; Data Preparation</a></td><td>Individual</td><td>15</td></tr>
+        <tr><td><a href="#assignment2">Assignment 2 — Two Business Problems</a></td><td>Individual</td><td>15</td></tr>
+        <tr><td><a href="#project">Project — Validated Data, Dashboard &amp; Presentation</a></td><td>Team of 3–4</td><td>20</td></tr>
+        <tr><td><strong>Total for these components</strong></td><td></td><td><strong>50</strong></td></tr>
+      </tbody>
+    </table>
   </div>
 
   <div class="callout">
-    <p><strong>Deadlines are expressed relative to lectures, not dates.</strong> Each assignment is due at 23:59 on the day before the lecture named below, so the material is fresh and the next session can build on your answers. Calendar dates are confirmed in class and on the LMS.</p>
+    <p><strong>Deadlines are to be confirmed in class and on the LMS.</strong> Do not infer a submission date from a lecture number. Project presentations take place in Lectures 19–20; the team schedule will be announced separately.</p>
   </div>
 
-  <h2 id="assignments">The Three Assignments</h2>
-  <p>All three run on the course dataset — 15,000 ride bookings in <code>bdma.rides</code>. Because the dataset is seeded, your numbers must match the published figures exactly. If they do not, your query is wrong, and that is useful feedback before the deadline rather than after it.</p>
+  <h2 id="assignments">The Two Individual Assignments</h2>
+  <p>Assignment 1 establishes the basics: create data, explain how it is related, clean it and query it. Assignment 2 uses <strong>another suitable dataset</strong> to investigate two business problems. The course Uber data and worked examples are references, not a required dataset or an answer key for these submissions.</p>
 
   <div class="sub-grid">
 
-    <div class="sub-card">
+    <div class="sub-card" id="assignment1">
       <div class="sub-head">
         <span class="sub-tag">Assignment 1</span>
-        <span class="sub-weight">10%</span>
+        <span class="sub-weight">15 marks · Individual</span>
       </div>
-      <h3>Data Modelling &amp; the Document Shape</h3>
-      <p>Load the dataset into your own Atlas cluster, then argue for a document design.</p>
+      <h3>MongoDB Basics &amp; Data Preparation</h3>
+      <p>Create your own dataset for a real-world domain, organise it in MongoDB, and demonstrate that it is understandable, related and clean before querying it.</p>
       <ul>
-        <li>Import <code>uber_bookings.json</code> and prove the load with <code>countDocuments()</code></li>
-        <li>Explain why <code>route</code> and <code>ratings</code> are embedded rather than referenced</li>
-        <li>Identify three fields that are deliberately absent on failed bookings and explain what that absence encodes</li>
-        <li>Propose a schema change you would make if drivers became a first-class entity, and justify embed vs reference</li>
+        <li><strong>Create the data.</strong> Choose a domain such as retail, a library, deliveries or appointments. State what one document represents and how the dataset was created. Label synthetic data and document its generation rules.</li>
+        <li><strong>Explain the relationships.</strong> Identify entities, identifiers and links. Show sample documents and a relationship diagram or table; explain which data is embedded and which is referenced, and why.</li>
+        <li><strong>Describe the fields.</strong> Include a data dictionary with field meaning, type, units, allowed values and whether missing values are valid.</li>
+        <li><strong>Clean and validate.</strong> Check duplicates, missing values, inconsistent types, dates, spelling or category variants, invalid ranges and broken references. Record what you found, how you fixed it, and the before/after counts.</li>
+        <li><strong>Demonstrate MongoDB basics.</strong> Provide runnable creation/insertion and query commands: filters, projections, sorting and counts. Include relationship-aware queries using your chosen document design, and explain the output.</li>
       </ul>
       <div class="sub-meta">
-        <span>📅 Due before <strong>Lecture 13</strong></span>
-        <span>📚 Covers <strong>L11–L12</strong></span>
-        <span>📄 <strong>2 pages</strong> + screenshots</span>
+        <span>📅 <strong>Deadline TBC</strong></span>
+        <span>📄 <strong>Data + model + cleaning log + queries</strong></span>
       </div>
     </div>
 
-    <div class="sub-card">
+    <div class="sub-card" id="assignment2">
       <div class="sub-head">
         <span class="sub-tag">Assignment 2</span>
-        <span class="sub-weight">12%</span>
+        <span class="sub-weight">15 marks · Individual</span>
       </div>
-      <h3>Querying, Indexing &amp; Aggregation</h3>
-      <p>Eight questions, each answered with a query you wrote and a number you can defend.</p>
+      <h3>Two Business Problems, Analysed With Queries</h3>
+      <p>Choose another suitable dataset, different from Assignment 1, and use MongoDB queries and aggregation pipelines to investigate <strong>two distinct business problems</strong>.</p>
       <ul>
-        <li>Write the pipeline that reproduces the 62.29% completion rate in a single pass</li>
-        <li>Rank vehicle types by revenue, then explain why that ranking differs from ranking by volume</li>
-        <li>Compute failure rate by hour, applying a minimum-volume <code>$match</code>, and justify your threshold</li>
-        <li>Add one index, then submit the <code>explain("executionStats")</code> output from <strong>before and after</strong> with <code>totalDocsExamined</code> highlighted</li>
+        <li><strong>Choose and check the data.</strong> Document the source, permission or licence, period, record meaning, field definitions and relationships. Apply the <a href="#data-quality">quality checklist</a> and retain evidence of any cleaning.</li>
+        <li><strong>Frame two problems.</strong> For each, name the stakeholder, decision, population, relevant period and metric. State which fields make the question answerable.</li>
+        <li><strong>Analyse with queries.</strong> Use filters, counts, grouping and multi-stage pipelines as appropriate. Explain the stage order, units, numerator and denominator; justify thresholds used to rank rates.</li>
+        <li><strong>Show and verify the results.</strong> Include runnable queries and their outputs. Reconcile summary counts or totals against the cleaned source instead of relying on a plausible-looking number.</li>
+        <li><strong>Interpret each answer.</strong> State the finding, its business meaning, a supported recommendation and the limitations. Keep observations separate from assumptions or causal claims.</li>
       </ul>
       <div class="sub-meta">
-        <span>📅 Due before <strong>Lecture 16</strong></span>
-        <span>📚 Covers <strong>L13–L14</strong></span>
-        <span>📄 <strong>Queries + output</strong></span>
-      </div>
-    </div>
-
-    <div class="sub-card">
-      <div class="sub-head">
-        <span class="sub-tag">Assignment 3</span>
-        <span class="sub-weight">13%</span>
-      </div>
-      <h3>Dashboard &amp; the One-Page Recommendation</h3>
-      <p>Build a four-chart dashboard in Atlas Charts, then write the memo a manager would actually read.</p>
-      <ul>
-        <li>Four charts, each answering a stated question — no chart without a question</li>
-        <li>Every axis labelled, every unit stated, every filter disclosed</li>
-        <li>A one-page memo: the finding, the quantified impact, the recommended action, and what would prove you wrong</li>
-        <li>One paragraph on what the dashboard <em>cannot</em> tell you</li>
-      </ul>
-      <div class="sub-meta">
-        <span>📅 Due before <strong>Lecture 18</strong></span>
-        <span>📚 Covers <strong>L15–L16</strong></span>
-        <span>📄 <strong>1-page memo</strong> + dashboard link</span>
+        <span>📅 <strong>Deadline TBC</strong></span>
+        <span>📄 <strong>Two problem statements + queries + analysis</strong></span>
       </div>
     </div>
 
   </div>
 
   <div class="callout green">
-    <p><strong>The same standard applies to all three.</strong> A correct number with no interpretation scores roughly half. A confident interpretation built on a wrong number scores less. We are training the habit of checking the figure <em>and</em> saying what it means.</p>
+    <p><strong>What to submit for each assignment.</strong> Assignment 1 needs the dataset or reproducible generation script, sample documents, data dictionary, relationship explanation, cleaning/validation log, MongoDB commands and outputs. Assignment 2 needs its dataset source and preparation steps, two problem statements, runnable analysis queries, results, inferences and limitations. A dashboard is part of the project, not a separate third assignment.</p>
+  </div>
+
+  <h2 id="data-quality">Dataset Quality Checklist</h2>
+  <p>Use this checklist for both assignments and the project. Correct syntax does not rescue unsuitable data. Show the checks you ran, the issues discovered, the action taken and the checks repeated after cleaning. If a check finds no issues, record that result rather than inventing errors.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Check</th><th>Evidence to include</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Source &amp; scope</strong></td><td>Source or generation method, permission/licence, time period, coverage and what one record represents. Do not present synthetic records as real observations.</td></tr>
+        <tr><td><strong>Meaning &amp; types</strong></td><td>Data dictionary; consistent numeric, date and category types; units and currency; a documented meaning for missing or null values.</td></tr>
+        <tr><td><strong>Uniqueness &amp; relationships</strong></td><td>Duplicate checks using a meaningful key, valid identifiers, and checks for references with no matching entity. Explain how embedded records relate to their parent.</td></tr>
+        <tr><td><strong>Validity &amp; plausibility</strong></td><td>Domain rules such as non-negative quantities, sensible dates, allowed statuses and compatible totals. Investigate outliers; do not delete them merely because they are large.</td></tr>
+        <tr><td><strong>Cleaning trail</strong></td><td>Raw/source and cleaned versions where sharing is permitted, reproducible transformations, affected record counts and reasons for removal, replacement or retention.</td></tr>
+        <tr><td><strong>Fitness for the question</strong></td><td>Fields and sample coverage sufficient for each problem, reconciled counts and totals, and limitations that could change the interpretation.</td></tr>
+      </tbody>
+    </table>
   </div>
 
   <h2 id="project">The Team Project</h2>
-  <p>Teams of three or four. One dataset, modelled in a non-relational database, visualised in a dashboard, and argued into a recommendation. Presented in Lecture 19 or Lecture 20 and worth 40% of Part 2.</p>
+  <p>Teams of <strong>three or four</strong>. Begin with at least four problem statements, select a suitable dataset, prove that it is correct and meaningful for those questions, then build a dashboard and present the analysis. The project is worth <strong>20 marks</strong>, including presentation and submission.</p>
 
   <div class="sub-grid">
     <div class="sub-card team">
       <div class="sub-head">
         <span class="sub-tag blue">Project</span>
-        <span class="sub-weight">40%</span>
+        <span class="sub-weight">20 marks · Team</span>
       </div>
       <h3>Required Deliverables</h3>
-      <p>Five things, all of which the rubric marks explicitly.</p>
+      <p>A traceable chain from a business question to checked data, an analysis, a chart and an inference.</p>
       <ul>
-        <li><strong>Data in a non-relational store</strong> — MongoDB Atlas, Redis, or both with a justified split</li>
-        <li><strong>A non-trivial aggregation pipeline or Redis key schema</strong> that answers a business question</li>
-        <li><strong>One index with a before/after <code>explain()</code></strong>, or a documented Redis key design with its memory argument</li>
-        <li><strong>A working dashboard</strong> — Atlas Charts, or the Node + Redis pattern from Lecture 18</li>
-        <li><strong>A written data-model justification</strong> — why you embedded, referenced or keyed the way you did</li>
+        <li><strong>Problem statements and owners</strong> — at least one per student plus one shared group statement, following the rule below.</li>
+        <li><strong>A validated dataset and model</strong> — source, dictionary, relationships, cleaning log and evidence that the data can answer every statement.</li>
+        <li><strong>Reproducible analysis</strong> — runnable queries or pipelines, outputs and reconciliation checks, with the storage/model choices explained.</li>
+        <li><strong>A working dashboard</strong> — build in Atlas Charts, or use the Redis dashboard pattern from Lecture 18 where appropriate. Map the charts to the problem statements and disclose units, filters, populations and rate denominators.</li>
+        <li><strong>Inferences and recommendations</strong> — explain what each result means, what action it supports and what the available data cannot establish.</li>
+        <li><strong>Presentation and submission</strong> — dashboard access, slide deck, analysis artefacts, setup instructions and individual contributions. Every student must explain their own statement and the shared group conclusion.</li>
       </ul>
       <div class="sub-meta">
         <span>👥 <strong>3–4 people</strong></span>
@@ -178,22 +166,38 @@
 
     <div class="sub-card ongoing">
       <div class="sub-head">
-        <span class="sub-tag amber">Choosing a dataset</span>
+        <span class="sub-tag amber">Choosing &amp; checking data</span>
         <span class="sub-weight">—</span>
       </div>
-      <h3>Bring Your Own, Preferably</h3>
-      <p>You may use the course Uber dataset, but a dataset you chose yourself nearly always produces a better presentation — you care about the answer.</p>
+      <h3>Choose Data That Can Answer Your Questions</h3>
+      <p>Choose a coherent dataset, or related datasets, based on the problem statements rather than choosing charts first and looking for numbers to fill them.</p>
       <ul>
-        <li>Kaggle, <a href="https://data.gov.in/">data.gov.in</a>, RBI and NSE public releases</li>
-        <li>A dataset from your own workplace or internship, with permission and anything sensitive removed</li>
-        <li>Rough size guide: at least a few thousand records, and at least one field that genuinely varies in shape</li>
-        <li>Clear it with the lecturer before Lecture 17 so nobody discovers in week nine that their data has 40 rows</li>
+        <li>Public sources such as Kaggle, <a href="https://data.gov.in/">data.gov.in</a>, RBI or NSE releases; record the source and usage terms.</li>
+        <li>Workplace or internship data only with permission and sensitive information removed; never publish restricted records.</li>
+        <li>Explain the meaning, coverage and relationships. If combining sources, justify the join keys and check for unmatched or duplicated matches.</li>
+        <li>Apply the <a href="#data-quality">quality checklist</a> before analysis and confirm that the fields and coverage support every problem statement.</li>
       </ul>
       <div class="sub-meta">
-        <span>✅ Confirm by <strong>Lecture 17</strong></span>
+        <span>✅ <strong>Validate before building charts</strong></span>
         <span>🔒 <strong>No confidential data</strong></span>
       </div>
     </div>
+  </div>
+
+  <h2 id="problem-statements">Problem Statements &amp; Ownership</h2>
+  <p>Use <strong>at least four distinct problem statements</strong>, with <strong>at least one owned by each student and one additional shared group statement</strong>. The shared statement must integrate the analysis into a group-level decision, not simply repeat one member's question.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Team size</th><th>Individual statements</th><th>Additional group statement</th><th>Minimum total</th></tr></thead>
+      <tbody>
+        <tr><td>3 students</td><td>At least 3 — one per student</td><td>At least 1</td><td><strong>4</strong></td></tr>
+        <tr><td>4 students</td><td>At least 4 — one per student</td><td>At least 1</td><td><strong>5</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>For each statement, record its ID, owner (or &ldquo;whole group&rdquo;), stakeholder, decision, metric, population and period. Map it to the required fields, validation checks, queries, dashboard charts and final inference. Different chart types alone do not make different business problems.</p>
+  <div class="callout blue">
+    <p><strong>Example structure, not prescribed topics:</strong> in a retail project, one student could investigate product returns, another fulfilment delays and another repeat purchasing. The shared statement could combine those findings to recommend which operational improvement to prioritise. A fourth student needs a further distinct statement of their own.</p>
   </div>
 
   <div class="callout amber">
@@ -201,7 +205,7 @@
   </div>
 
   <h2 id="rubric">Project Rubric</h2>
-  <p>Marked out of 100 and scaled to the 40% weighting. The full brief, run sheet and peer-review process are in the <a href="lecture19/notes.html">Lecture 19 notes</a>.</p>
+  <p>Marked out of <strong>100</strong>, then scaled to <strong>20 marks</strong>: <code>project contribution = rubric score ÷ 100 × 20</code>. For example, 80/100 contributes 16/20. Use the requirements and allocations on this page for assessment.</p>
 
   <div class="table-scroll">
     <table>
@@ -214,60 +218,61 @@
       </thead>
       <tbody>
         <tr>
-          <td><strong>Technical execution</strong></td>
-          <td>25</td>
-          <td>Queries, pipelines, indexes and key designs are correct, efficient and explained. The <code>explain()</code> comparison shows a real improvement and you can say why.</td>
-        </tr>
-        <tr>
-          <td><strong>Data modelling &amp; justification</strong></td>
+          <td><strong>Dataset</strong></td>
           <td>20</td>
-          <td>The embed/reference or key-naming decision is stated, defended against the obvious alternative, and tied to a specific access pattern.</td>
+          <td>The data is suitable, correctly interpreted and validated. Source, scope, field meanings, relationships and cleaning decisions are documented, with checks and reconciled totals.</td>
         </tr>
         <tr>
-          <td><strong>Dashboard design &amp; clarity</strong></td>
+          <td><strong>Problem statements</strong></td>
           <td>20</td>
-          <td>Each chart answers a stated question. Chart types suit the data. Axes, units and filters are labelled. Nothing on the page is decorative.</td>
+          <td>Distinct, relevant and answerable business questions, with one per student plus an additional group question. Each has an owner, decision, metric and clear mapping to the data and analysis.</td>
         </tr>
         <tr>
-          <td><strong>Business framing &amp; relevance</strong></td>
-          <td>15</td>
-          <td>The problem is one an organisation would pay to solve, stated in a sentence, with the cost of <em>not</em> solving it quantified.</td>
+          <td><strong>Dashboard</strong></td>
+          <td>20</td>
+          <td>The dashboard addresses every problem statement. Charts suit the question and data; axes, units, filters and populations are explicit, and displayed figures match the submitted query outputs.</td>
         </tr>
         <tr>
-          <td><strong>Insight &amp; recommendation</strong></td>
-          <td>15</td>
-          <td>A specific action, an expected impact with a number attached, and an honest statement of what would disprove it.</td>
+          <td><strong>Inference</strong></td>
+          <td>20</td>
+          <td>Evidence-backed interpretation for each statement, actionable recommendations and a coherent shared conclusion. Limitations, assumptions and alternative explanations are acknowledged.</td>
         </tr>
         <tr>
-          <td><strong>Presentation &amp; Q&amp;A</strong></td>
-          <td>5</td>
-          <td>On time, evenly shared across the team, and questions answered directly — including &ldquo;we don't know, and here is how we would find out&rdquo;.</td>
+          <td><strong>Questions during the project presentation</strong></td>
+          <td>10</td>
+          <td>Students can explain their data, queries, chart choices and conclusions, defend assumptions, and answer questions about both their own work and the shared problem.</td>
+        </tr>
+        <tr>
+          <td><strong>Overall working</strong></td>
+          <td>10</td>
+          <td>The complete workflow works: load and prepare data, run analysis and reproduce the dashboard. Submitted scripts, links, access and instructions are usable, with a fallback for the live demonstration.</td>
         </tr>
       </tbody>
+      <tfoot><tr><td><strong>Total</strong></td><td><strong>100</strong></td><td>Scaled to 20 marks for the project contribution.</td></tr></tfoot>
     </table>
   </div>
 
   <h2 id="submission">How to Submit</h2>
-  <p>One mechanism for everything: a Git repository, submitted as a link. It takes ten minutes to set up once and then costs you nothing for the rest of the course.</p>
+  <p>Submit repository links through the LMS: individual work for each assignment and one shared submission per project team. Deadlines and the LMS submission link will be confirmed in class.</p>
 
   <div class="step">
     <div class="step-num">1</div>
     <div class="step-body">
-      <p><strong>Create one repository for the course.</strong> Name it <code>bdma-&lt;your-roll-number&gt;</code>. Keep a folder per assignment: <code>assignment1/</code>, <code>assignment2/</code>, <code>assignment3/</code>, <code>project/</code>.</p>
+      <p><strong>Organise individual and team work clearly.</strong> Use <code>assignment1/</code> and <code>assignment2/</code> in your individual repository, such as <code>bdma-&lt;your-roll-number&gt;</code>. Submit the shared project in a team repository under <code>project/</code>, listing every member and the problem statements they own.</p>
     </div>
   </div>
 
   <div class="step">
     <div class="step-num">2</div>
     <div class="step-body">
-      <p><strong>Commit the actual artefacts, not screenshots of them.</strong> Queries go in <code>.js</code> or <code>.md</code> files as text that can be copied and run. Screenshots are for dashboard output and <code>explain()</code> plans only.</p>
+      <p><strong>Submit reproducible artefacts, not just screenshots.</strong> Include runnable query scripts, results, dataset documentation, relationship/model explanation and cleaning/validation evidence. Include shareable data or permitted download/generation instructions; do not redistribute restricted data. For the project, also include the presentation deck, dashboard link and screenshots or a recording as a fallback.</p>
     </div>
   </div>
 
   <div class="step">
     <div class="step-num">3</div>
     <div class="step-body">
-      <p><strong>Write a <code>README.md</code> in each folder.</strong> It should state what the assignment asked, how to run your work, and the headline numbers you found. Assume the reader has three minutes.</p>
+      <p><strong>Write a <code>README.md</code> in each submission folder.</strong> State the problems, source and preparation of the data, setup/import commands, query execution order, expected results and limitations. For the project, map each problem ID and owner to its query, chart and inference so the presentation can be checked against the submission.</p>
     </div>
   </div>
 
@@ -284,7 +289,7 @@ node_modules/</code></pre>
   <div class="step">
     <div class="step-num">5</div>
     <div class="step-body">
-      <p><strong>Submit the repository link through the LMS</strong> before the deadline. For the project, one submission per team listing every member's name and roll number. The exact LMS link is announced in class.</p>
+      <p><strong>Submit the repository link through the LMS</strong> by the announced deadline. Each student submits Assignments 1 and 2 individually. For the project, submit once per team with every member's name, roll number, problem ownership, slide deck and an accessible dashboard link.</p>
     </div>
   </div>
 
@@ -345,7 +350,11 @@ node_modules/</code></pre>
       <tbody>
         <tr>
           <td>A dashboard with no recommendation</td>
-          <td>Charts describe; they do not decide. The final 15 marks are reserved for the decision.</td>
+          <td>Charts describe; they do not decide. Inference carries 20 of the 100 project rubric marks and must address the individual statements and the shared group problem.</td>
+        </tr>
+        <tr>
+          <td>Unchecked data or unclear ownership</td>
+          <td>A plausible chart cannot prove that the source is clean or suitable. Include validation evidence and one distinct problem per student plus the additional shared statement.</td>
         </tr>
         <tr>
           <td>Ranking a rate without a volume floor</td>
@@ -377,7 +386,7 @@ node_modules/</code></pre>
 
   <div class="preview-box">
     <h3>→ Start here</h3>
-    <p>If you are picking up the project for the first time, read the full brief and run sheet in the <a href="lecture19/notes.html">Lecture 19 notes</a>, then look at the <a href="dashboard/index.html">reference dashboard</a> to see the standard a finished analysis is held to. The <a href="atlas-charts.html">Atlas Charts build guide</a> gives you the exact pipeline behind every panel on it, and the <a href="commands.html">command reference</a> has every query you will need.</p>
+    <p>Start with the problem statements and the <a href="#data-quality">dataset quality checklist</a> on this page. Use the <a href="lecture14/practice.html">Lecture 14 practice</a> for query patterns, the <a href="dashboard/index.html">reference dashboard</a> for a worked example, and the <a href="atlas-charts.html">Atlas Charts build guide</a> to connect query output to charts. Adapt the analysis to your own data rather than copying the course findings.</p>
   </div>
 
   <div class="page-nav">
